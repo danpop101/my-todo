@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { addTodo, toggleTodo, deleteTodo } from "./actions";
 
 export const dynamic = "force-dynamic";
+export const runtime = "edge";
 
 export default async function Home() {
   const supabase = await createClient();
