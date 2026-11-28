@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "Aplicație simplă de todo-uri cu autentificare Supabase",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="ro"
