@@ -39,54 +39,67 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-sm space-y-4 border rounded-xl p-6 shadow-sm"
-      >
-        <h1 className="text-2xl font-bold text-center">
-          {isSignUp ? "Creează cont" : "Autentificare"}
-        </h1>
+    <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4">
+      <div className="w-full max-w-sm">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">my-todo</h1>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">
+            {isSignUp ? "Creează un cont nou" : "Bun venit înapoi"}
+          </p>
+        </div>
 
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          className="w-full border rounded px-3 py-2"
-        />
-        <input
-          type="password"
-          placeholder="Parolă (min. 6 caractere)"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          minLength={6}
-          className="w-full border rounded px-3 py-2"
-        />
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full bg-black text-white rounded py-2 disabled:opacity-50"
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-800 p-6 space-y-4"
         >
-          {loading ? "Se procesează..." : isSignUp ? "Înregistrează-te" : "Intră"}
-        </button>
+          <div className="space-y-3">
+            <input
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+            <input
+              type="password"
+              placeholder="Parolă (min. 6 caractere)"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={6}
+              className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+          </div>
 
-        {message && <p className="text-sm text-center text-red-600">{message}</p>}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg py-2.5 disabled:opacity-50 disabled:cursor-not-allowed transition"
+          >
+            {loading ? "Se procesează..." : isSignUp ? "Înregistrează-te" : "Intră în cont"}
+          </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            setIsSignUp(!isSignUp);
-            setMessage("");
-          }}
-          className="w-full text-sm text-gray-600 hover:underline"
-        >
-          {isSignUp ? "Am deja cont" : "Nu am cont, creez unul"}
-        </button>
-      </form>
+          {message && (
+            <p className="text-sm text-center text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 rounded-lg px-3 py-2">
+              {message}
+            </p>
+          )}
+
+          <div className="text-center">
+            <button
+              type="button"
+              onClick={() => {
+                setIsSignUp(!isSignUp);
+                setMessage("");
+              }}
+              className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              {isSignUp ? "Am deja cont" : "Nu am cont, creez unul"}
+            </button>
+          </div>
+        </form>
+      </div>
     </main>
   );
 }
