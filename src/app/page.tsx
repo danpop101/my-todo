@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentProfile } from "@/lib/supabase/profile";
 import { addTodo, toggleTodo, deleteTodo } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,9 @@ export default async function Home({
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");
+
+  const profile = await getCurrentProfile();
+  const isAdmin = profile?.role === "admin" && profile.is_active === true;
 
   const { data: todos } = await supabase
     .from("todos")
@@ -63,11 +67,21 @@ export default async function Home({
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">my-todo</h1>
             <p className="text-xs text-gray-500 dark:text-gray-400">{user.email}</p>
           </div>
-          <form action={signOut}>
-            <button className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
-              Ieșire
-            </button>
-          </form>
+          <div className="flex items-center gap-4">
+            {isAdmin && (
+              <a
+                href="/admin"
+                className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                Admin
+              </a>
+            )}
+            <form action={signOut}>
+              <button className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
+                Ieșire
+              </button>
+            </form>
+          </div>
         </div>
       </header>
 
