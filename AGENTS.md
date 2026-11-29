@@ -13,8 +13,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Stack
 
 - Next.js App Router, TypeScript, Tailwind CSS 4, pnpm.
-- Supabase will provide authentication and PostgreSQL.
-- Deployment target: Cloudflare Workers. Source control: GitHub.
+- Supabase provides authentication and PostgreSQL (RLS enabled).
+- Deployment target: Cloudflare Pages. Source control: GitHub.
+
+## Infrastructure
+- **CI/CD**: GitHub Actions (`.github/workflows/ci.yml` + `deploy.yml`).
+  - CI runs `tsc --noEmit`, `pnpm lint`, `pnpm build` on every PR/push.
+  - Deploy runs `pnpm pages:build` + wrangler deploy on push to `main`.
+- **Branch protection**: `main` requires CI green. No force push, no deletion.
+- **Auto-merge**: squash merge, auto-enabled when CI passes.
+- **GitHub Secrets**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- **Cloudflare Pages project**: `my-todo` (URL: my-todo-lr1.pages.dev).
+- **Local dev**: `pnpm dev` (Next.js). Cloudflare build only in CI (Windows incompatible).
+- **Supabase CLI**: installed as devDep. Migrations in `supabase/migrations/`.
+- **Skills**: Supabase + Postgres best practices in `.agents/skills/`.
 
 ## Working agreement
 
