@@ -88,7 +88,7 @@ export default function Home() {
       <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">my-todo</h1>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">my-todo (preview test)</h1>
             <p className="text-xs text-gray-500 dark:text-gray-400">{userEmail}</p>
           </div>
           <div className="flex items-center gap-4">
