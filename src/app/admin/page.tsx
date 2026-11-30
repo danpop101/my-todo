@@ -17,7 +17,8 @@ export default function AdminPage() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.push("/"); return; }
       const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).single();
-      if (!(profile?.role === "admin" && profile.is_active)) { router.push("/"); return; }
+      const prof = profile as { role?: string; is_active?: boolean } | null;
+      if (!(prof?.role === "admin" && prof?.is_active)) { router.push("/"); return; }
       const { data } = await supabase.from("profiles").select("*").order("created_at", { ascending: false });
       setProfiles((data as Profile[]) ?? []);
       setLoading(false);

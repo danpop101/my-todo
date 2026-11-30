@@ -31,7 +31,8 @@ export default function Home() {
         .select("*")
         .eq("id", data.user.id)
         .single();
-      setIsAdmin(profile?.role === "admin" && profile.is_active === true);
+      const prof = profile as { role?: string; is_active?: boolean } | null;
+      setIsAdmin(prof?.role === "admin" && prof?.is_active === true);
 
       const { data: todosData } = await supabase
         .from("todos")
@@ -52,14 +53,14 @@ export default function Home() {
     if (!title.trim()) return;
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
-    await supabase.from("todos").insert({ title: title.trim(), user_id: user.id });
+    await (supabase as any).from("todos").insert({ title: title.trim(), user_id: user.id });
     setTitle("");
     const { data } = await supabase.from("todos").select("*").order("created_at", { ascending: false });
     setTodos(data ?? []);
   }
 
   async function toggleTodo(id: string, isComplete: boolean) {
-    await supabase.from("todos").update({ is_complete: isComplete }).eq("id", id);
+    await (supabase as any).from("todos").update({ is_complete: isComplete }).eq("id", id);
     setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, is_complete: isComplete } : t)));
   }
 
