@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isAdmin } from "@/lib/supabase/profile";
+import { changeRole, toggleActive } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const runtime = "edge";
@@ -39,6 +40,7 @@ export default async function AdminPage() {
                 <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Rol</th>
                 <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Status</th>
                 <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Înregistrat</th>
+                <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Acțiuni</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
@@ -69,6 +71,20 @@ export default async function AdminPage() {
                   </td>
                   <td className="px-4 py-3 text-gray-500 dark:text-gray-400">
                     {new Date(p.created_at).toLocaleDateString("ro-RO")}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex gap-2">
+                      <form action={changeRole.bind(null, p.id, p.role === "admin" ? "user" : "admin")}>
+                        <button className="text-xs text-blue-600 dark:text-blue-400 hover:underline">
+                          {p.role === "admin" ? "Retrogradează" : "Promovează"}
+                        </button>
+                      </form>
+                      <form action={toggleActive.bind(null, p.id, !p.is_active)}>
+                        <button className="text-xs text-red-600 dark:text-red-400 hover:underline">
+                          {p.is_active ? "Dezactivează" : "Activează"}
+                        </button>
+                      </form>
+                    </div>
                   </td>
                 </tr>
               ))}
