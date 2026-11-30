@@ -23,7 +23,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Branch protection**: `main` requires CI green. No force push, no deletion.
 - **Auto-merge**: squash merge, auto-enabled when CI passes.
 - **GitHub Secrets**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
-- **Cloudflare Pages project**: `my-todo` (URL: my-todo-lr1.pages.dev).
+- **Cloudflare Pages project**: `my-todo` (URL: my-todo-lr1.pages.dev). Conectat la GitHub → preview deployments automate per PR.
+- **Auto-merge**: dezactivat (merge manual după verificare preview).
 - **Local dev**: `pnpm dev` (Next.js). Cloudflare build only in CI (Windows incompatible).
 - **Supabase CLI**: installed as devDep. Migrations in `supabase/migrations/`.
 - **Skills**: Supabase + Postgres best practices in `.agents/skills/`.

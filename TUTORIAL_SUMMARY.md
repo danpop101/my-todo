@@ -95,3 +95,24 @@ update public.profiles set role = 'admin' where email = 'email-tau@exemplu.com';
 - **GitHub:** `danpop101/my-todo`, token cu scope `repo`
 EOF
 echo "Summary created"
+## Workflow de dezvoltare (actualizat)
+
+- `main` = producție. Nu se face commit direct pe `main`.
+- O ramură per funcționalitate: `feat/nume`, `fix/nume`, `chore/nume`, pornită din `main` actualizat.
+- Dezvoltare locală: cod pe ramură → `pnpm dev` → test pe `localhost:3000`.
+- Commit-uri mici și atomice (conventional commits).
+- Push + PR spre `main`. CI trebuie să fie verde.
+- Cloudflare Pages este conectat la GitHub → creează automat Preview Deployment per PR (URL unic).
+- Review + verificare preview → merge manual (auto-merge dezactivat).
+- Merge (squash) → deploy automat pe Cloudflare Pages (production).
+- Nu se publică pe Cloudflare din ramuri de feature.
+- Rollback: revert PR → auto-deploy versiunea anterioară.
+
+## Infrastructură Cloudflare (actualizat)
+
+- **Cloudflare Pages** conectat la GitHub (Git provider: enabled).
+- **Build command:** `pnpm install --frozen-lockfile && pnpm pages:build`
+- **Build output:** `.vercel/output/static`
+- **Preview deployments:** automate per PR/commit (URL `https://<hash>.my-todo-lr1.pages.dev`).
+- **Auto-merge:** dezactivat (merge manual după verificare preview).
+- **GitHub Secrets:** păstrate pentru CI (tsc + lint + build).
