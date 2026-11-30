@@ -97,6 +97,7 @@ export default function Home() {
           <div>
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">my-todo</h1>
             <p className="text-xs text-gray-500 dark:text-gray-400">{userEmail}</p>
+            <p className="text-xs text-yellow-600 dark:text-yellow-400">DEBUG: admin={String(isAdmin)} todos={todos.length} err={error ?? "none"}</p>
           </div>
           <div className="flex items-center gap-4">
             {isAdmin && (
