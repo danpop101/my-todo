@@ -35,6 +35,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Run the relevant verification after a change. At minimum, run `pnpm lint` for application changes.
 - Never commit secrets or write real credentials into source files. Use `.env.local` for local secrets.
 
+## Workflow (ramuri & publicare)
+
+- `main` = producție. Nu se face commit direct pe `main`.
+- O ramură per funcționalitate: `feat/nume`, `fix/nume`, `chore/nume`, pornită din `main` actualizat.
+- Dezvoltare locală: cod pe ramură → `pnpm dev` → test pe `localhost:3000`.
+- Commit-uri mici și atomice (conventional commits: `feat:`, `fix:`, `chore:`).
+- Push + PR spre `main`. CI trebuie să fie verde.
+- Review + aprobare înainte de merge.
+- Merge (squash) → deploy automat pe Cloudflare Pages (doar după merge în `main`).
+- Nu se publică pe Cloudflare din ramuri de feature.
+- Preview deployments pe Cloudflare per PR pentru review live.
+- Rollback: revert PR → auto-deploy versiunea anterioară.
+
 ## Product rules
 
 - Roles are `user` and `admin`.
