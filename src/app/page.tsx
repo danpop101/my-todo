@@ -20,7 +20,12 @@ export default function Home() {
 
   useEffect(() => {
     (async () => {
-      const { data: userData, error: userErr } = await supabase.auth.getUser();
+      const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) {
+      router.push("/login");
+      return;
+    }
+    const { data: userData, error: userErr } = await supabase.auth.getUser();
       if (userErr || !userData.user) {
         router.push("/login");
         return;
