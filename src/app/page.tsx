@@ -16,29 +16,36 @@ export default function Home() {
   const [filter, setFilter] = useState<Filter>("all");
   const [title, setTitle] = useState("");
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase.auth.getUser();
-      if (!data.user) {
+      const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) {
+      router.push("/login");
+      return;
+    }
+    const { data: userData, error: userErr } = await supabase.auth.getUser();
+      if (userErr || !userData.user) {
         router.push("/login");
         return;
       }
-      setUserEmail(data.user.email ?? null);
+      setUserEmail(userData.user.email ?? null);
 
       const { data: profile } = await supabase
         .from("profiles")
         .select("*")
-        .eq("id", data.user.id)
+        .eq("id", userData.user.id)
         .single();
       const prof = profile as { role?: string; is_active?: boolean } | null;
       setIsAdmin(prof?.role === "admin" && prof?.is_active === true);
 
-      const { data: todosData } = await supabase
+      const { data: todosData, error: todosErr } = await supabase
         .from("todos")
         .select("*")
         .order("created_at", { ascending: false });
-      setTodos(todosData ?? []);
+      if (todosErr) setError(todosErr.message);
+      setTodos((todosData as Todo[]) ?? []);
       setLoading(false);
     })();
   }, [supabase, router]);
@@ -56,7 +63,7 @@ export default function Home() {
     await (supabase as unknown as { from: (t: string) => { insert: (v: unknown) => Promise<unknown> } }).from("todos").insert({ title: title.trim(), user_id: user.id });
     setTitle("");
     const { data } = await supabase.from("todos").select("*").order("created_at", { ascending: false });
-    setTodos(data ?? []);
+    setTodos((data as Todo[]) ?? []);
   }
 
   async function toggleTodo(id: string, isComplete: boolean) {
@@ -65,7 +72,7 @@ export default function Home() {
   }
 
   async function deleteTodo(id: string) {
-    await supabase.from("todos").delete().eq("id", id);
+    await (supabase as unknown as { from: (t: string) => { delete: () => { eq: (c: string, v: unknown) => Promise<unknown> } } }).from("todos").delete().eq("id", id);
     setTodos((prev) => prev.filter((t) => t.id !== id));
   }
 
@@ -88,8 +95,9 @@ export default function Home() {
       <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">my-todo (preview test)</h1>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">my-todo</h1>
             <p className="text-xs text-gray-500 dark:text-gray-400">{userEmail}</p>
+            <p className="text-xs text-yellow-600 dark:text-yellow-400">DEBUG: admin={String(isAdmin)} todos={todos.length} err={error ?? "none"}</p>
           </div>
           <div className="flex items-center gap-4">
             {isAdmin && (
@@ -100,6 +108,11 @@ export default function Home() {
         </div>
       </header>
       <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
+        {error && (
+          <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 rounded-lg px-3 py-2">
+            Eroare todo-uri: {error}
+          </p>
+        )}
         <form onSubmit={addTodo} className="flex gap-2">
           <input name="title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ce ai de făcut?" required className="flex-1 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-2.5 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" />
           <button className="bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg px-5 py-2.5 transition">Adaugă</button>
